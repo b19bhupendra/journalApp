@@ -1,0 +1,16 @@
+spring:
+  profiles:
+    active: dev
+
+
+
+logging:
+  level:
+    net:
+      bhupendra:
+        journalApp: DEBUG
+
+
+#logging:
+#  level:
+#    root: ERROR
