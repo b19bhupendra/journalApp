@@ -1,9 +1,11 @@
 package com.bhupendra.journalApp.controller;
 
+import com.bhupendra.journalApp.api.response.WeatherResponse;
 import com.bhupendra.journalApp.entity.JournalEntry;
 import com.bhupendra.journalApp.entity.User;
 import com.bhupendra.journalApp.service.JournalEntryService;
 import com.bhupendra.journalApp.service.UserService;
+import com.bhupendra.journalApp.service.WeatherService;
 import org.bson.types.ObjectId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +24,9 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private WeatherService weatherService;
 
     @GetMapping("/get-all-user")
     public List<User> getAllUsers(){
@@ -45,5 +50,23 @@ public class UserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
+    //TODO: Delete user by id
 
+    @GetMapping("/greeting")
+    public ResponseEntity<?> greetings(@RequestParam("id") String userId){
+        ObjectId userObjectId = new ObjectId(userId); // convert String to ObjectId
+        Optional <User>  foundUser = userService.findById(userObjectId);
+        if(foundUser.isPresent()){
+            String name = foundUser.get().getUserName();
+            WeatherResponse weatherResponse = weatherService.getWeather("Mumbai");
+            String greeting ="";
+            if(weatherResponse!=null){
+                greeting = ", weather feels like "+ weatherResponse.getCurrent().getFeelslike();
+            }
+            return new ResponseEntity<>("Hi " + name + greeting , HttpStatus.OK);
+        }else{
+            System.out.println("in else");
+            return ResponseEntity.noContent().build(); // returns 404 if not found
+        }
+    }
 }

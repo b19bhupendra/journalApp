@@ -29,7 +29,7 @@ public class UserService {
             userRepository.save(user);
         }catch (Exception e){
 
-            logger.error("in save Entry");
+            logger.error("in save Entry..");
         }
     }
 
