@@ -9,3 +9,13 @@ server:
   port: 8080
   servlet:
     context-path: /journal-app
+
+
+api:
+  baseUrl: http://api.mediastack.com/v1/
+  apiKey: 2936632611617948771b2910db82ca0a
+  apiUrl: https://api.weatherstack.com/current
+
+cron:
+  expression: 30 53 21 *  * ?
+
